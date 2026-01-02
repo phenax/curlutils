@@ -1,0 +1,28 @@
+#!/usr/bin/env sh
+
+set -eu -o pipefail
+
+# Args parsing
+keep_headers=0
+while getopts ":k" opt; do
+  case "$opt" in
+    k) keep_headers=1 ;;
+  esac
+done
+shift $((OPTIND - 1));
+
+# Evaluate rest as the transform command thingy
+command="$*"
+
+IFS= read -r first_line
+
+if (echo "$first_line" | grep -E "^HTTP.*" >/dev/null 2>&1); then
+  [ $keep_headers = 1 ] && echo "$first_line";
+  while IFS= read -r line; do
+    [ $keep_headers = 1 ] && echo "$line";
+    [ "$line" = $'\r' ] && break;
+  done;
+  cat | sh -c "$command";
+else
+  (echo "$first_line"; cat) | sh -c "$command";
+fi;

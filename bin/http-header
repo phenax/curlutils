@@ -1,0 +1,17 @@
+#!/usr/bin/env sh
+
+set -eu -o pipefail
+
+header_name="$1"
+
+get_header() {
+  IFS= read -r first_line
+
+  if (echo "$first_line" | grep -E "^HTTP.*" >/dev/null 2>&1); then
+    grep "^$header_name: " | sed "s/^$header_name: //"
+  else
+    return 1
+  fi;
+}
+
+get_header || (echo "Unable to find header '$header_name'" >&2)
