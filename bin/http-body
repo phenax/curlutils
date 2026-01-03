@@ -2,11 +2,24 @@
 
 set -eu -o pipefail
 
+usage() {
+  echo "Usage: http-body [options] [cmd...]"
+  echo ""
+  echo "[Arguments]"
+  echo "  cmd...: Command to transform the response body"
+  echo ""
+  echo "[Options]"
+  echo "  -k: Preserve the headers above the transformed output"
+}
+
+[ $# -lt 1 ] && usage && exit 1;
+
 # Args parsing
 keep_headers=0
 while getopts ":k" opt; do
   case "$opt" in
     k) keep_headers=1 ;;
+    *) usage && exit 1 ;;
   esac
 done
 shift $((OPTIND - 1));

@@ -2,6 +2,12 @@
 
 set -eu -o pipefail
 
+usage() {
+  echo "Usage: http-capture <name>"
+}
+
+[ $# -ne 1 ] && usage && exit 1;
+
 capture_name="$1"
 envfile=${HTTP_ENVFILE:-"$PWD/.env"}
 
