@@ -18,6 +18,7 @@
         installPhase = ''
           mkdir -p $out/bin;
           cp -r $src/bin/* $out/bin/;
+          chmod +x $out/bin/*;
         '';
       };
     }

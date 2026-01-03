@@ -8,7 +8,7 @@ get_header() {
   IFS= read -r first_line
 
   if (echo "$first_line" | grep -E "^HTTP.*" >/dev/null 2>&1); then
-    grep "^$header_name: " | sed "s/^$header_name: //"
+    grep "^$header_name: " | sed -e "s/^$header_name: //" -e 's/\r$//'
   else
     return 1
   fi;

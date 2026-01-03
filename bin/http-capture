@@ -6,6 +6,7 @@ capture_name="$1"
 envfile=${HTTP_ENVFILE:-"$PWD/.env"}
 
 set_dotenv_var() {
+  [ -f "$envfile" ] || touch "$envfile";
   sed -i "/^$1=/d" "$envfile";
   echo -e "\n$1='$(echo "$2" | tr "'" "''")'" >> "$envfile";
   sed -i '/^[[:space:]]*$/d' "$envfile";
